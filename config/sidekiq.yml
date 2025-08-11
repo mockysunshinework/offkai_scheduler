@@ -1,0 +1,21 @@
+# config/sidekiq.yml
+
+:concurrency: 5
+:queues:
+  - default
+  - cron
+
+# sidekiq-cron を使うならここにスケジュールを定義
+:schedule:
+  monthly_offkai_announce:
+    cron: "0 9 1 * *"   # 毎月1日 09:00
+    class: "MonthlyAnnouncementJob"
+    active_job: true
+    queue: "cron"
+    timezone: "Asia/Tokyo" # サーバOSのローカルタイムを基準に「0 9 1 * *」を解釈するため、OSがUTCなら UTCの9:00 に実行することを防ぐ
+
+# 環境別に上書きしたい場合の例
+development:
+  :concurrency: 5
+production:
+  :concurrency: 10
