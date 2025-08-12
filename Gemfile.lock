@@ -110,6 +110,7 @@ GEM
       raabro (~> 1.4)
     globalid (1.2.1)
       activesupport (>= 6.1)
+    holiday_jp (0.8.1)
     i18n (1.14.7)
       concurrent-ruby (~> 1.0)
     icalendar (2.11.2)
@@ -248,6 +249,7 @@ DEPENDENCIES
   bootsnap
   debug
   dotenv-rails (~> 3.1)
+  holiday_jp
   icalendar (~> 2.11)
   line-bot-api (~> 1.29)
   pg (~> 1.1)
